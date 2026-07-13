@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<robot>
+
+  <!-- ros_control plugin -->
+  <gazebo>
+    <!-- ROS2/Gazebo Harmonic migration: libgazebo_ros_control.so -> gz_ros2_control -->
+    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <!-- Point <parameters> at this robot's ros_impedance_controller.yaml (installed under the *_description share/config dir). -->
+      <parameters>$(find ros_impedance_controller)/config/ros_impedance_controller.yaml</parameters>
+      <robot_param>robot_description</robot_param>
+      <robot_param_node>robot_state_publisher</robot_param_node>
+      <ros><namespace>/invpend</namespace></ros>
+    </plugin>
+  </gazebo>
+
+  <!-- Slider Link -->
+  <gazebo reference="slidebar">
+    <material>Gazebo/Black</material>
+  </gazebo>
+
+  <!-- Cart Link -->
+  <gazebo reference="cart">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+
+  <!-- Pole Link -->
+  <gazebo reference="pole">
+    <material>Gazebo/Orange</material>
+  </gazebo>
+
+
+</robot>

@@ -1,0 +1,4 @@
+Third-party driver submodule (ROS1). Install the official ROS 2 Jazzy package instead:
+  ur_driver   -> sudo apt install ros-jazzy-ur-robot-driver
+  zed_wrapper -> sudo apt install ros-jazzy-zed-*  (and aruco_ros -> ros-jazzy-aruco-*)
+Delete this file if you intend to build the upstream source instead.

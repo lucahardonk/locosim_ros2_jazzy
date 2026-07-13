@@ -1,0 +1,26 @@
+# ROS2 migration: ros_control -> ros2_control controller_manager format.
+# Controllers are declared under controller_manager/ros__parameters and each
+# controller's parameters live under <name>/ros__parameters. Verify the
+# update_rate and controller type strings against your ros2_control setup.
+controller_manager:
+  ros__parameters:
+    update_rate: 1000
+    ros_impedance_controller:
+      type: ros_impedance_controller/Controller
+ros_impedance_controller:
+  ros__parameters:
+    joints:
+    - slider_to_cart
+    - cart_to_pole
+    gains:
+      slider_to_cart:
+        p: 0.0
+        i: 0.0
+        d: 0
+      cart_to_pole:
+        p: 0.0
+        i: 0.0
+        d: 0
+    home:
+      slider_to_cart: 0.0
+      cart_to_pole: 0.0

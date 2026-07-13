@@ -1,0 +1,183 @@
+# ROS2 migration: ros_control -> ros2_control controller_manager format.
+# Controllers are declared under controller_manager/ros__parameters and each
+# controller's parameters live under <name>/ros__parameters. Verify the
+# update_rate and controller type strings against your ros2_control setup.
+controller_manager:
+  ros__parameters:
+    update_rate: 1000
+    joint_state_controller:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    pos_joint_traj_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+    joint_group_pos_controller:
+      type: position_controllers/JointGroupPositionController
+    joint_group_vel_controller:
+      type: velocity_controllers/JointGroupVelocityController
+joint_state_controller:
+  ros__parameters:
+    publish_rate: 1000
+pos_joint_traj_controller:
+  ros__parameters:
+    joints:
+    - shoulder_pan_joint
+    - shoulder_lift_joint
+    - elbow_joint
+    - wrist_1_joint
+    - wrist_2_joint
+    - wrist_3_joint
+    - hand_1_joint
+    - hand_2_joint
+    gains:
+      shoulder_pan_joint:
+        p: 5
+        d: 1
+        i: 1
+      shoulder_lift_joint:
+        p: 5
+        d: 1
+        i: 1
+      elbow_joint:
+        p: 5
+        d: 1
+        i: 1
+      wrist_1_joint:
+        p: 5
+        d: 1
+        i: 1
+      wrist_2_joint:
+        p: 5
+        d: 1
+        i: 1
+      wrist_3_joint:
+        p: 5
+        d: 1
+        i: 1
+      hand_1_joint:
+        p: 1
+        d: 0.1
+        i: 0
+      hand_2_joint:
+        p: 1
+        d: 0.1
+        i: 0
+    constraints:
+      goal_time: 0.6
+      stopped_velocity_tolerance: 0.05
+      shoulder_pan_joint:
+        trajectory: 0.1
+        goal: 0.1
+      shoulder_lift_joint:
+        trajectory: 0.1
+        goal: 0.1
+      elbow_joint:
+        trajectory: 0.1
+        goal: 0.1
+      wrist_1_joint:
+        trajectory: 0.1
+        goal: 0.1
+      wrist_2_joint:
+        trajectory: 0.1
+        goal: 0.1
+      wrist_3_joint:
+        trajectory: 0.1
+        goal: 0.1
+      hand_1_joint:
+        trajectory: 0.1
+        goal: 0.1
+      hand_2_joint:
+        trajectory: 0.1
+        goal: 0.1
+      hand_3_joint:
+        trajectory: 0.1
+        goal: 0.1
+    stop_trajectory_duration: 0.5
+    state_publish_rate: 1000
+    action_monitor_rate: 10
+joint_group_pos_controller:
+  ros__parameters:
+    joints:
+    - shoulder_pan_joint
+    - shoulder_lift_joint
+    - elbow_joint
+    - wrist_1_joint
+    - wrist_2_joint
+    - wrist_3_joint
+    - hand_1_joint
+    - hand_2_joint
+    gains:
+      shoulder_pan_joint:
+        p: 5
+        i: 1
+        d: 1
+      shoulder_lift_joint:
+        p: 5
+        i: 1
+        d: 1
+      elbow_joint:
+        p: 5
+        i: 1
+        d: 1
+      wrist_1_joint:
+        p: 5
+        i: 1
+        d: 1
+      wrist_2_joint:
+        p: 5
+        i: 1
+        d: 1
+      wrist_3_joint:
+        p: 5
+        i: 1
+        d: 1
+      hand_1_joint:
+        p: 5
+        i: 1
+        d: 1
+      hand_2_joint:
+        p: 5
+        i: 1
+        d: 1
+joint_group_vel_controller:
+  ros__parameters:
+    joints:
+    - shoulder_pan_joint
+    - shoulder_lift_joint
+    - elbow_joint
+    - wrist_1_joint
+    - wrist_2_joint
+    - wrist_3_joint
+    - hand_1_joint
+    - hand_2_joint
+    gains:
+      shoulder_pan_joint:
+        p: 5
+        i: 1
+        d: 1
+      shoulder_lift_joint:
+        p: 5
+        i: 1
+        d: 1
+      elbow_joint:
+        p: 5
+        i: 1
+        d: 1
+      wrist_1_joint:
+        p: 5
+        i: 1
+        d: 1
+      wrist_2_joint:
+        p: 5
+        i: 1
+        d: 1
+      wrist_3_joint:
+        p: 5
+        i: 1
+        d: 1
+      hand_1_joint:
+        p: 5
+        i: 1
+        d: 1
+      hand_2_joint:
+        p: 5
+        i: 1
+        d: 1

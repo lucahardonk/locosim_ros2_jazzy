@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+<xacro:arg name="task_period" default="0.004"/>
+
+	<gazebo>
+		<!-- ROS2/Gazebo Harmonic migration: libgazebo_ros_control.so -> gz_ros2_control -->
+    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <!-- Point <parameters> at this robot's ros_impedance_controller.yaml (installed under the *_description share/config dir). -->
+      <parameters>$(find ros_impedance_controller)/config/ros_impedance_controller.yaml</parameters>
+      <robot_param>robot_description</robot_param>
+      <robot_param_node>robot_state_publisher</robot_param_node>
+      <ros><namespace>/plane</namespace></ros>
+    </plugin>
+
+		<!-- ROS2/Gazebo Harmonic migration: Classic ROS plugin removed. Expose this data via a gz-sim sensor + ros_gz_bridge instead.
+    <plugin filename="libgazebo_ros_p3d.so" name="gazebo_ros_p3d">
+                        <robotNamespace>/plane</robotNamespace>
+                        <bodyName>planeLink</bodyName>
+			<topicName>ground_truth_base</topicName>
+			<frameName>world</frameName>
+			<xyzOffsets>0 0 0</xyzOffsets>
+			<rpyOffsets>0 0 0</rpyOffsets>
+			<gaussianNoise>0</gaussianNoise>
+			<alwaysOn>true</alwaysOn>
+                        <updateRate>${1/ $(arg task_period)}</updateRate>
+		</plugin>
+    -->
+	</gazebo>
+
+</robot>
+

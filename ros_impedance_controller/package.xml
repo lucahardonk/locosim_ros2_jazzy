@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>ros_impedance_controller</name>
+  <version>0.0.0</version>
+  <description>ROS2 impedance controller for ros2_control</description>
+
+  <maintainer email="graiola@todo.todo">graiola</maintainer>
+  <license>TODO</license>
+
+  <!-- ROS2 migration: catkin -> ament_cmake -->
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- ROS2 migration: message generation via rosidl -->
+  <buildtool_depend>rosidl_default_generators</buildtool_depend>
+  <exec_depend>rosidl_default_runtime</exec_depend>
+  <member_of_group>rosidl_interface_packages</member_of_group>
+
+  <!-- Runtime + Build dependencies (ros2_control) -->
+  <depend>rclcpp</depend>
+  <depend>rclcpp_lifecycle</depend>
+  <depend>controller_interface</depend>
+  <depend>hardware_interface</depend>
+  <depend>pluginlib</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>realtime_tools</depend>
+  <depend>eigen</depend>
+
+  <!-- Export controller plugin (ros2_control) -->
+  <export>
+    <build_type>ament_cmake</build_type>
+    <controller_interface plugin="${prefix}/controller_plugin.xml"/>
+  </export>
+
+</package>

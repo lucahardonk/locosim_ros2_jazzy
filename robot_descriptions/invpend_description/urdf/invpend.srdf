@@ -1,0 +1,11 @@
+<?xml version="1.0" ?>
+<robot name="invpend" xmlns:xacro="http://ros.org/wiki/xacro">
+  
+    <group_state group="chains" name="home">
+        <joint name="slider_to_cart" value="0.80"/>
+        <joint name="cart_to_pole" value="1.70"/>
+    </group_state>
+
+
+
+</robot>

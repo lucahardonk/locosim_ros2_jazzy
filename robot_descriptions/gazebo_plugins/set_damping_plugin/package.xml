@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>set_damping_plugin</name>
+  <version>0.0.0</version>
+  <description>The set_damping_plugin package (Gazebo plugin to set joint damping at runtime)</description>
+
+  <maintainer email="mfocchi@todo.todo">mfocchi</maintainer>
+  <license>TODO</license>
+
+  <!-- ROS2 migration: catkin -> ament_cmake + rosidl -->
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>rosidl_default_generators</buildtool_depend>
+  <exec_depend>rosidl_default_runtime</exec_depend>
+  <member_of_group>rosidl_interface_packages</member_of_group>
+
+  <!-- ROS2 / Gazebo Harmonic migration: gz-sim8 system plugin dependencies -->
+  <depend>gz-sim8</depend>
+  <depend>gz-plugin2</depend>
+  <depend>gz-transport13</depend>
+  <depend>gz-msgs10</depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

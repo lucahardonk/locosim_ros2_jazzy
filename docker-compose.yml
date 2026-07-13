@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  locosim:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: locosim:jazzy
+    container_name: locosim_ros2
+    # host networking is required for ROS2 DDS discovery to work seamlessly
+    network_mode: host
+    ipc: host
+    privileged: true
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - LIBGL_ALWAYS_SOFTWARE=0
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-0}
+      # Uncomment for NVIDIA hardware GL acceleration:
+      # - NVIDIA_VISIBLE_DEVICES=all
+      # - NVIDIA_DRIVER_CAPABILITIES=all
+    volumes:
+      # X11 forwarding for Gazebo / RViz GUIs (run `xhost +local:docker` on the host first)
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      # live-mount the workspace source so host edits are picked up in the container
+      - .:/ros2_ws/src/locosim
+      # persist build/install artifacts across container runs
+      - locosim_build:/ros2_ws/build
+      - locosim_install:/ros2_ws/install
+    stdin_open: true
+    tty: true
+    command: /bin/bash
+
+    # -------------------------------------------------------------------------
+    # GPU support (uncomment if an NVIDIA GPU + nvidia-container-toolkit present)
+    # Also set the NVIDIA_* environment variables above.
+    # -------------------------------------------------------------------------
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+volumes:
+  locosim_build:
+  locosim_install:

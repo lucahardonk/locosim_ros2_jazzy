@@ -1,0 +1,44 @@
+<?xml version="1.0" ?>
+<sdf version="1.10">
+  <world name="default">
+
+    <!-- ROS2/Gazebo Harmonic migration: core gz-sim system plugins -->
+    <plugin filename="gz-sim-physics-system"
+            name="gz::sim::systems::Physics"></plugin>
+    <plugin filename="gz-sim-user-commands-system"
+            name="gz::sim::systems::UserCommands"></plugin>
+    <plugin filename="gz-sim-scene-broadcaster-system"
+            name="gz::sim::systems::SceneBroadcaster"></plugin>
+    <plugin filename="gz-sim-sensors-system"
+            name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <physics type='ode'>
+      <gravity>0 0 -9.81</gravity>
+      <max_step_size>0.001</max_step_size> 
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+    <include>
+      <uri>model://sun</uri>
+    </include>
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+    <include>
+      <name>my_box</name>
+      <uri>model://box</uri>
+      <pose> 2. 0. 0.  0. 0. 0.</pose>
+    </include>
+
+    <include>
+      <name>my_cone</name>
+      <uri>model://cone</uri>
+      <pose> 6. 0. 0.  0. 0. 0.</pose>
+    </include>
+
+  </world>
+</sdf>

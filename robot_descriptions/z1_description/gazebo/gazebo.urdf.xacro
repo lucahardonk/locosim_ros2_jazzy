@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+<xacro:arg name="task_period" default="0.001" />
+<xacro:arg name="robot_name" default="z1" />
+
+	<gazebo>
+		<!-- ROS2/Gazebo Harmonic migration: libgazebo_ros_control.so -> gz_ros2_control -->
+    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <!-- Point <parameters> at this robot's ros_impedance_controller.yaml (installed under the *_description share/config dir). -->
+      <parameters>$(find ros_impedance_controller)/config/ros_impedance_controller.yaml</parameters>
+      <robot_param>robot_description</robot_param>
+      <robot_param_node>robot_state_publisher</robot_param_node>
+      <ros><namespace>/$(arg robot_name)</namespace></ros>
+    </plugin>
+
+	
+	</gazebo>
+	
+	
+	 <gazebo reference="link04">
+        <self_collide>true</self_collide>
+    </gazebo>
+
+    <gazebo reference="link05">
+        <self_collide>true</self_collide>
+    </gazebo>
+
+    <gazebo reference="link06">
+        <self_collide>true</self_collide>
+    </gazebo>
+
+</robot>

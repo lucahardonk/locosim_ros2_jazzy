@@ -1,0 +1,4 @@
+This package is a real-robot ros2_control hardware interface and is NOT required for simulation.
+It still uses the ROS1 hardware_interface::RobotHW API and needs a separate port to the
+ros2_control hardware_interface::SystemInterface API before it can build on Jazzy.
+Delete this file once ported to re-enable it in the colcon build.

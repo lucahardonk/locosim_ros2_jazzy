@@ -1,0 +1,12 @@
+<?xml version="1.0" ?>
+<launch>
+
+<arg name="task_period" default="0.001"/>
+<param name="robot_description"
+command="$(find xacro)/xacro --inorder '$(find invpend_description)/urdf/invpend.xacro'" />
+
+ <!-- send robot semantic description srdf to param server -->
+<param name="robot_semantic_description" command="$(find xacro)/xacro --inorder '$(find invpend_description)/urdf/invpend.srdf'" />       
+
+</launch>
+
